@@ -99,17 +99,47 @@ git commit --amend --reset-author
 
 ## 4. .gitignore 설정 방법
 
-1. Python 프로젝트에서 불필요한 파일(캐시, 빌드, 환경설정 등)이 Git에 포함되지 않도록 `.gitignore` 파일을 설정합니다.
-2. 프로젝트 루트 경로에 `.gitignore` 파일을 생성하고 아래 내용을 복사하여 붙여넣습니다.
-   ```
-   __pycache__/
-   *.pyc
-   *.pyo
-   *.pyd
-   .venv/
-   .env/
-   # 기타 Python 관련 무시 패턴...
-   ```
+Git 저장소에 불필요한 파일(빌드 아티팩트, 라이브러리, 환경설정 파일 등)이 올라가지 않도록 `.gitignore` 파일을 설정하는 것이 중요합니다. 언어별 주요 설정 예시는 다음과 같습니다.
+
+### 4-1. Python 프로젝트 설정
+Python 프로젝트에서는 가상환경 폴더(`.venv`), 컴파일된 바이트코드(`__pycache__`), 패키지 빌드 파일 등을 무시해야 합니다.
+
+```text
+# 가상환경 및 환경설정
+.venv/
+env/
+.env
+
+# 컴파일된 파일 및 캐시
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 빌드 및 배포
+dist/
+build/
+*.egg-info/
+```
+
+### 4-2. Node.js 프로젝트 설정
+Node.js 프로젝트에서는 의존성 폴더(`node_modules`), 빌드 결과물, 로그 파일 등을 무시해야 합니다.
+
+```text
+# 의존성 모듈 (용량이 크므로 반드시 제외)
+node_modules/
+
+# 로그 파일
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 환경변수 파일 (보안상 제외)
+.env
+
+# 빌드 결과물
+dist/
+build/
+```
 
 ## 5. 변경 내용을 커밋하는 방법
 
