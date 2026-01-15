@@ -1,7 +1,5 @@
 # github-sample 프로젝트 상세 가이드
 
-	```
-
 이 문서는 VS Code 환경에서 Git 및 GitHub를 사용하여 Public 저장소를 생성하고, 로컬 소스를 동기화하는 전체 과정을 단계별로 안내합니다.
 
 ## 1. Git 설치
@@ -40,7 +38,17 @@ git commit --amend --reset-author
 ### 3-2. Python Hello World 소스 작성
 1. `hello.py` 파일을 생성하고 아래와 같이 작성합니다.
    ```python
-   print("Hello, World!")
+   import requests
+
+   def hello_with_requests():
+   	response = requests.get("https://api.github.com")
+   	if response.status_code == 200:
+   		print("Hello, GitHub API! Status:", response.status_code)
+   	else:
+   		print("Failed to reach GitHub API. Status:", response.status_code)
+
+   if __name__ == "__main__":
+   	hello_with_requests()
    ```
 
 ### 3-3. Git 저장소 초기화
@@ -57,7 +65,7 @@ git commit --amend --reset-author
    ```
 
 ### 3-5. 원격 GitHub 저장소 생성
-1. 아래 명령어로 Public 저장소를 생성하고, Python .gitignore 파일을 추가합니다.
+1. 아래 명령어로 소스 코드가 있는 현재 폴더를 기반으로 Public 저장소를 생성합니다.
    ```sh
    gh repo create git-hub-sample --public --source=. --remote=origin
    ```
@@ -92,11 +100,7 @@ git commit --amend --reset-author
 ## 4. .gitignore 설정 방법
 
 1. Python 프로젝트에서 불필요한 파일(캐시, 빌드, 환경설정 등)이 Git에 포함되지 않도록 `.gitignore` 파일을 설정합니다.
-2. 아래 명령어로 Python용 기본 .gitignore 파일을 생성할 수 있습니다.
-   ```sh
-   gh repo create ... --gitignore=Python
-   ```
-   또는 직접 `.gitignore` 파일을 만들고 아래와 같이 작성합니다.
+2. 프로젝트 루트 경로에 `.gitignore` 파일을 생성하고 아래 내용을 복사하여 붙여넣습니다.
    ```
    __pycache__/
    *.pyc
