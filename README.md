@@ -1,4 +1,4 @@
-# GitHubSample 프로젝트 상세 가이드
+# github-sample 프로젝트 상세 가이드
 
 	```
 
@@ -59,7 +59,7 @@ git commit --amend --reset-author
 ### 3-5. 원격 GitHub 저장소 생성
 1. 아래 명령어로 Public 저장소를 생성하고, Python .gitignore 파일을 추가합니다.
    ```sh
-   gh repo create GitHubSample --public --source=. --remote=origin
+   gh repo create git-hub-sample --public --source=. --remote=origin
    ```
 
 ### 3-6. 파일 스테이징 및 커밋
