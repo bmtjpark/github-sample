@@ -33,7 +33,7 @@ git commit --amend --reset-author
 ## 3. GitHubSample 저장소 생성 및 동기화
 
 ### 3-1. 로컬 프로젝트 폴더 준비
-1. 작업할 폴더(예: `C:\Repository\GitHubSample`)를 생성하고 해당 폴더로 이동합니다.
+1. 작업할 폴더(예: `C:\workspace\github-sample`)를 생성하고 해당 폴더로 이동합니다.
 
 ### 3-2. Python Hello World 소스 작성
 1. `hello.py` 파일을 생성하고 아래와 같이 작성합니다.
@@ -67,7 +67,7 @@ git commit --amend --reset-author
 ### 3-5. 원격 GitHub 저장소 생성
 1. 아래 명령어로 소스 코드가 있는 현재 폴더를 기반으로 Public 저장소를 생성합니다.
    ```sh
-   gh repo create git-hub-sample --public --source=. --remote=origin
+   gh repo create github-sample --public --source=. --remote=origin
    ```
 
 ### 3-6. 파일 스테이징 및 커밋
@@ -155,3 +155,17 @@ python hello.py
 ```
 
 ---
+
+## 7. Git 원격 저장소 연결 해제 방법
+
+기존에 연결된 원격 저장소(origin)를 제거하려면 아래 명령어를 사용합니다.
+
+```sh
+git remote remove origin
+```
+
+연결이 해제되었는지 확인하려면 다음 명령어를 입력합니다.
+
+```sh
+git remote -v
+```
